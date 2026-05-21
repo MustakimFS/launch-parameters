@@ -166,14 +166,6 @@ export default function App() {
                       value={`${readout.result.rotationAssist.toFixed(0)} m/s`}
                     />
                     <Row
-                      label="Ascent delta-v"
-                      value={`${(readout.result.ascentDeltaV / 1000).toFixed(2)} km/s`}
-                    />
-                    <Row
-                      label="Transfer delta-v"
-                      value={`${(readout.result.transferDeltaV / 1000).toFixed(2)} km/s`}
-                    />
-                    <Row
                       label="Total delta-v"
                       value={`${(readout.result.totalDeltaV / 1000).toFixed(2)} km/s`}
                     />
@@ -181,12 +173,6 @@ export default function App() {
                       label="Propellant mass"
                       value={`${Math.round(
                         readout.result.propellant.propellantMass,
-                      ).toLocaleString()} kg`}
-                    />
-                    <Row
-                      label="Gross liftoff mass"
-                      value={`${Math.round(
-                        readout.result.propellant.grossLiftoffMass,
                       ).toLocaleString()} kg`}
                     />
                     <Row
