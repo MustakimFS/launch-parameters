@@ -1,0 +1,57 @@
+.app {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 48px 24px;
+}
+
+.app header h1 {
+  margin: 0 0 4px;
+  font-size: 28px;
+}
+
+.app header p {
+  margin: 0 0 32px;
+  color: #9aa6c4;
+}
+
+.panel {
+  background: #161d33;
+  border: 1px solid #2a3350;
+  border-radius: 12px;
+  padding: 24px;
+}
+
+.panel h2 {
+  margin: 0 0 16px;
+  font-size: 18px;
+}
+
+.readout {
+  margin: 0;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid #2a3350;
+}
+
+.row:last-child {
+  border-bottom: none;
+}
+
+.row dt {
+  color: #9aa6c4;
+}
+
+.row dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.app footer p {
+  margin: 24px 0 0;
+  color: #6b779b;
+  font-size: 14px;
+}
