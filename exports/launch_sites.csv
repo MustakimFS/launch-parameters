@@ -1,0 +1,12 @@
+name,country,latitude,longitude,elevation,operator
+Kennedy Space Center,United States,28.5729,-80.649,3.0,NASA
+Cape Canaveral,United States,28.4889,-80.5778,3.0,US Space Force
+Vandenberg Space Force Base,United States,34.742,-120.5724,100.0,US Space Force
+Baikonur Cosmodrome,Kazakhstan,45.965,63.305,90.0,Roscosmos
+Guiana Space Centre,France,5.236,-52.768,10.0,ESA and CNES
+Satish Dhawan Space Centre,India,13.733,80.235,30.0,ISRO
+Tanegashima Space Center,Japan,30.401,130.969,30.0,JAXA
+Jiuquan Satellite Launch Center,China,40.958,100.291,1000.0,CNSA
+Wenchang Space Launch Site,China,19.614,110.951,10.0,CNSA
+Plesetsk Cosmodrome,Russia,62.927,40.578,130.0,Roscosmos
+Rocket Lab Launch Complex 1,New Zealand,-39.261,177.865,20.0,Rocket Lab

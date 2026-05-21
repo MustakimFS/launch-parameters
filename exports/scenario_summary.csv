@@ -1,0 +1,2 @@
+site,latitude_deg,longitude_deg,payload_mass_kg,mission_type,launch_azimuth_deg,flight_azimuth_deg,rotation_assist_m_s,ascent_delta_v_m_s,transfer_delta_v_m_s,total_delta_v_m_s,propellant_mass_kg,gross_liftoff_mass_kg
+Kennedy Space Center,28.5729,-80.649,5000.0,Earth orbit,45.01476765616223,42.80862495996885,288.8965404777681,9595.365208087858,115.69708671618082,9711.06229480404,185678.53955271668,206824.4995138225

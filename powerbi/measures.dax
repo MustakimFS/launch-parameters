@@ -1,0 +1,59 @@
+// DAX measures for the Launch Parameters dashboard.
+//
+// For each measure: select the table named in the section comment, choose
+// Modeling > New Measure, and paste the definition.
+
+// ===== Table: ScenarioSummary =====
+
+Total Delta-v (km/s) =
+DIVIDE(SELECTEDVALUE(ScenarioSummary[total_delta_v_m_s]), 1000)
+
+Ascent Delta-v (km/s) =
+DIVIDE(SELECTEDVALUE(ScenarioSummary[ascent_delta_v_m_s]), 1000)
+
+Transfer Delta-v (km/s) =
+DIVIDE(SELECTEDVALUE(ScenarioSummary[transfer_delta_v_m_s]), 1000)
+
+Propellant (tonnes) =
+DIVIDE(SELECTEDVALUE(ScenarioSummary[propellant_mass_kg]), 1000)
+
+Gross Liftoff (tonnes) =
+DIVIDE(SELECTEDVALUE(ScenarioSummary[gross_liftoff_mass_kg]), 1000)
+
+Payload Fraction (%) =
+DIVIDE(
+    SELECTEDVALUE(ScenarioSummary[payload_mass_kg]),
+    SELECTEDVALUE(ScenarioSummary[gross_liftoff_mass_kg])
+) * 100
+
+Rotation Assist (m/s) =
+SELECTEDVALUE(ScenarioSummary[rotation_assist_m_s])
+
+// ===== Table: LaunchSiteComparison =====
+
+Lowest Site Delta-v (km/s) =
+DIVIDE(MIN(LaunchSiteComparison[total_delta_v_m_s]), 1000)
+
+Average Site Delta-v (km/s) =
+DIVIDE(AVERAGE(LaunchSiteComparison[total_delta_v_m_s]), 1000)
+
+Highest Rotation Assist (m/s) =
+MAX(LaunchSiteComparison[rotation_assist_m_s])
+
+Best Site by Delta-v =
+CALCULATE(
+    SELECTEDVALUE(LaunchSiteComparison[site]),
+    FILTER(
+        LaunchSiteComparison,
+        LaunchSiteComparison[total_delta_v_m_s]
+            = MIN(LaunchSiteComparison[total_delta_v_m_s])
+    )
+)
+
+// ===== Table: PayloadSweep =====
+
+Max Propellant (tonnes) =
+DIVIDE(MAX(PayloadSweep[propellant_mass_kg]), 1000)
+
+Max Gross Liftoff (tonnes) =
+DIVIDE(MAX(PayloadSweep[gross_liftoff_mass_kg]), 1000)

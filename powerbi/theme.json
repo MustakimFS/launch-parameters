@@ -1,0 +1,16 @@
+{
+  "name": "Launch Parameters",
+  "dataColors": [
+    "#4f9cff",
+    "#ff7a59",
+    "#ffc145",
+    "#36c5a8",
+    "#a78bfa",
+    "#f06595",
+    "#5c7cfa",
+    "#94d82d"
+  ],
+  "background": "#0b1020",
+  "foreground": "#e6ebf5",
+  "tableAccent": "#4f9cff"
+}
