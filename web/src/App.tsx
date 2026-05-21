@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useCallback, useMemo, useRef, useState } from 'react';
 
 import { ChartsPanel } from './charts/Charts';
 import { payloadSweep } from './charts/sweep';
@@ -6,6 +6,7 @@ import type { ScenarioResult } from './engine';
 import { GlobeView } from './globe/GlobeView';
 import { nearestLaunchSite, type GeoPoint } from './globe/geo';
 import type { TrajectoryPlan } from './globe/orbitPath';
+import { lookupSite, type SiteInfo } from './livedata/lookup';
 import { DEFAULT_MISSION_CONFIG, type MissionConfig } from './mission/missionConfig';
 import { MissionControls } from './mission/MissionControls';
 import { solveMission } from './mission/solveMission';
@@ -31,20 +32,47 @@ function formatWindow(result: ScenarioResult): string {
 export default function App() {
   const [selected, setSelected] = useState<GeoPoint | null>(null);
   const [config, setConfig] = useState<MissionConfig>(DEFAULT_MISSION_CONFIG);
+  const [siteInfo, setSiteInfo] = useState<SiteInfo | null>(null);
+  const [siteLoading, setSiteLoading] = useState(false);
+  const lookupId = useRef(0);
 
+  const handleSelect = useCallback((point: GeoPoint) => {
+    setSelected(point);
+    setSiteInfo(null);
+    setSiteLoading(true);
+    lookupId.current += 1;
+    const id = lookupId.current;
+    lookupSite(point).then((info) => {
+      if (id === lookupId.current) {
+        setSiteInfo(info);
+        setSiteLoading(false);
+      }
+    });
+  }, []);
+
+  const handleClear = useCallback(() => {
+    setSelected(null);
+    setSiteInfo(null);
+    setSiteLoading(false);
+    lookupId.current += 1;
+  }, []);
+
+  const elevationM = siteInfo?.elevationM ?? 0;
   const minInclination = selected ? Math.abs(selected.lat) : 0;
   const nearest = useMemo(
     () => (selected ? nearestLaunchSite(selected) : null),
     [selected],
   );
   const readout = useMemo(
-    () => (selected ? solveMission(selected, config) : null),
-    [selected, config],
+    () => (selected ? solveMission(selected, config, elevationM) : null),
+    [selected, config, elevationM],
   );
   const sweep = useMemo(
     () =>
-      selected && readout?.ok ? payloadSweep(selected, config) : [],
-    [selected, config, readout],
+      selected && readout?.ok
+        ? payloadSweep(selected, config, elevationM)
+        : [],
+    [selected, config, elevationM, readout],
   );
   const trajectory = useMemo<TrajectoryPlan | null>(() => {
     if (!selected) {
@@ -71,13 +99,22 @@ export default function App() {
     };
   }, [selected, config]);
 
+  const placeValue = siteLoading
+    ? 'Resolving...'
+    : (siteInfo?.placeName ?? 'Unknown area');
+  const elevationValue = siteLoading
+    ? '...'
+    : siteInfo && siteInfo.elevationM !== null
+      ? `${Math.round(siteInfo.elevationM)} m`
+      : 'unavailable';
+
   return (
     <div className="app">
       <div className="globe-layer">
         <GlobeView
           selected={selected}
           trajectory={trajectory}
-          onSelect={setSelected}
+          onSelect={handleSelect}
         />
       </div>
       <div className="hud">
@@ -97,11 +134,13 @@ export default function App() {
             <>
               <h2>Selected location</h2>
               <dl className="readout">
+                <Row label="Place" value={placeValue} />
                 <Row label="Latitude" value={`${selected.lat.toFixed(3)} deg`} />
                 <Row
                   label="Longitude"
                   value={`${selected.lng.toFixed(3)} deg`}
                 />
+                <Row label="Elevation" value={elevationValue} />
                 <Row label="Nearest site" value={nearest.site.name} />
                 <Row
                   label="Distance to site"
@@ -176,7 +215,7 @@ export default function App() {
               <button
                 className="clear-button"
                 type="button"
-                onClick={() => setSelected(null)}
+                onClick={handleClear}
               >
                 Clear selection
               </button>

@@ -45,4 +45,13 @@ describe('solveMission', () => {
     );
     expect(readout.ok).toBe(false);
   });
+
+  it('lowers delta-v slightly for a high elevation site', () => {
+    const point = { lat: 28.5, lng: -80 };
+    const base = solveMission(point, DEFAULT_MISSION_CONFIG, 0);
+    const high = solveMission(point, DEFAULT_MISSION_CONFIG, 3000);
+    expect(base.result?.totalDeltaV ?? 0).toBeGreaterThan(
+      high.result?.totalDeltaV ?? 0,
+    );
+  });
 });

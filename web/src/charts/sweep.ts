@@ -16,10 +16,11 @@ export const SWEEP_PAYLOADS = [1000, 2500, 5000, 10000, 20000, 35000];
 export function payloadSweep(
   point: GeoPoint,
   config: MissionConfig,
+  elevationM = 0,
 ): SweepPoint[] {
   const points: SweepPoint[] = [];
   for (const payloadKg of SWEEP_PAYLOADS) {
-    const readout = solveMission(point, { ...config, payloadKg });
+    const readout = solveMission(point, { ...config, payloadKg }, elevationM);
     if (readout.ok && readout.result) {
       points.push({
         payloadKg,

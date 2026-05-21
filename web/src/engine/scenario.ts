@@ -116,6 +116,15 @@ export function totalLosses(losses: AscentLosses): number {
   return losses.gravity + losses.drag + losses.steering;
 }
 
+// Atmospheric scale height for the elevation based drag reduction.
+const DRAG_SCALE_HEIGHT_M = 8500;
+
+/** Ascent losses with the drag term reduced for a site above sea level. */
+function ascentLossTotal(losses: AscentLosses, elevationM: number): number {
+  const dragFactor = Math.exp(-Math.max(elevationM, 0) / DRAG_SCALE_HEIGHT_M);
+  return losses.gravity + losses.steering + losses.drag * dragFactor;
+}
+
 function validateScenario(scenario: LaunchScenario): void {
   const vehicle = scenario.vehicle ?? DEFAULT_VEHICLE;
   validateLatitude(scenario.site.latitude);
@@ -158,7 +167,8 @@ function solveOrbit(
     parkingSpeed,
     rotationSpeed,
   );
-  const ascentDeltaV = parkingSpeed + totalLosses(losses) - assist;
+  const ascentDeltaV =
+    parkingSpeed + ascentLossTotal(losses, site.elevation ?? 0) - assist;
 
   let transferDeltaV = 0;
   if (target.altitude > parkingAltitude) {
@@ -220,7 +230,8 @@ function solvePlanetary(
 
   const launchAzimuth = 90;
   const assist = rotationAssist(site.latitude, launchAzimuth);
-  const ascentDeltaV = parkingSpeed + totalLosses(losses) - assist;
+  const ascentDeltaV =
+    parkingSpeed + ascentLossTotal(losses, site.elevation ?? 0) - assist;
 
   const departure = departureDeltaV(
     transfer.hyperbolicExcessSpeed,
