@@ -7,15 +7,18 @@ import { Graticule } from './Graticule';
 import { GlobeLabels } from './Labels';
 import { LaunchSiteMarkers } from './LaunchSiteMarkers';
 import { SelectedMarker } from './SelectedMarker';
+import { Trajectory } from './Trajectory';
 import { GLOBE_RADIUS, type GeoPoint } from './geo';
+import type { TrajectoryPlan } from './orbitPath';
 
 interface GlobeViewProps {
   selected: GeoPoint | null;
+  trajectory: TrajectoryPlan | null;
   onSelect: (point: GeoPoint) => void;
 }
 
 /** The interactive 3D globe scene. */
-export function GlobeView({ selected, onSelect }: GlobeViewProps) {
+export function GlobeView({ selected, trajectory, onSelect }: GlobeViewProps) {
   return (
     <Canvas camera={{ position: [0, 1.6, 6.2], fov: 45 }} dpr={[1, 2]}>
       <color attach="background" args={['#05070f']} />
@@ -29,12 +32,13 @@ export function GlobeView({ selected, onSelect }: GlobeViewProps) {
       <LaunchSiteMarkers onSelect={onSelect} />
       <GlobeLabels />
       {selected ? <SelectedMarker point={selected} /> : null}
+      {trajectory ? <Trajectory plan={trajectory} /> : null}
       <OrbitControls
         enablePan={false}
         autoRotate={selected === null}
         autoRotateSpeed={0.12}
         minDistance={GLOBE_RADIUS * 1.6}
-        maxDistance={GLOBE_RADIUS * 5}
+        maxDistance={GLOBE_RADIUS * 6}
       />
     </Canvas>
   );
