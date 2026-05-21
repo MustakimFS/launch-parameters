@@ -1,0 +1,299 @@
+.app {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+}
+
+.globe-layer {
+  position: absolute;
+  inset: 0;
+}
+
+.hud {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.hud-header {
+  position: absolute;
+  top: 28px;
+  left: 28px;
+  max-width: 360px;
+}
+
+.hud-header h1 {
+  margin: 0 0 4px;
+  font-size: 24px;
+}
+
+.hud-header p {
+  margin: 0;
+  color: #9aa6c4;
+}
+
+.panel {
+  position: absolute;
+  pointer-events: auto;
+  background: rgba(22, 29, 51, 0.92);
+  border: 1px solid #2a3350;
+  border-radius: 12px;
+  padding: 20px;
+  backdrop-filter: blur(6px);
+}
+
+.info-panel {
+  left: 28px;
+  bottom: 28px;
+  width: 340px;
+  max-height: 56vh;
+  overflow-y: auto;
+}
+
+.controls-panel {
+  top: 28px;
+  right: 28px;
+  width: 300px;
+  max-height: 52vh;
+  overflow-y: auto;
+}
+
+.charts-panel {
+  right: 28px;
+  bottom: 28px;
+  width: 300px;
+  max-height: 40vh;
+  overflow-y: auto;
+}
+
+.panel h2 {
+  margin: 0 0 12px;
+  font-size: 16px;
+}
+
+.panel-subhead {
+  margin-top: 20px;
+}
+
+.readout {
+  margin: 0;
+}
+
+.readout + .readout {
+  margin-top: 4px;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 7px 0;
+  border-bottom: 1px solid #2a3350;
+}
+
+.row:last-child {
+  border-bottom: none;
+}
+
+.row dt {
+  color: #9aa6c4;
+}
+
+.row dd {
+  margin: 0;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.hint {
+  margin: 0;
+  color: #6b779b;
+  line-height: 1.5;
+}
+
+.control {
+  display: block;
+  margin-bottom: 16px;
+}
+
+.control-head {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 6px;
+  font-size: 13px;
+  color: #9aa6c4;
+}
+
+.control-value {
+  color: #e6ebf5;
+  font-variant-numeric: tabular-nums;
+}
+
+.control input[type='range'] {
+  width: 100%;
+  accent-color: #4f9cff;
+}
+
+.control select {
+  width: 100%;
+  padding: 7px 8px;
+  font: inherit;
+  font-size: 13px;
+  color: #e6ebf5;
+  background: #1c2540;
+  border: 1px solid #3a4a72;
+  border-radius: 8px;
+}
+
+.segmented {
+  display: flex;
+  gap: 6px;
+}
+
+.segmented button {
+  flex: 1;
+  padding: 8px 6px;
+  font: inherit;
+  font-size: 12px;
+  color: #9aa6c4;
+  background: #1c2540;
+  border: 1px solid #3a4a72;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.segmented button.segmented-on {
+  color: #08101f;
+  background: #4f9cff;
+  border-color: #4f9cff;
+  font-weight: 600;
+}
+
+.clear-button {
+  margin-top: 16px;
+  width: 100%;
+  padding: 9px 12px;
+  font: inherit;
+  font-size: 13px;
+  color: #cdd6ee;
+  background: #243154;
+  border: 1px solid #3a4a72;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.clear-button:hover {
+  background: #2c3a63;
+}
+
+.chart-block {
+  margin-top: 16px;
+}
+
+.chart-title {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 12px;
+  color: #9aa6c4;
+}
+
+.chart-bar {
+  display: block;
+  width: 100%;
+  height: 14px;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin-top: 8px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  color: #9aa6c4;
+}
+
+.legend-swatch {
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+}
+
+.chart-line {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.globe-label {
+  white-space: nowrap;
+  user-select: none;
+  letter-spacing: 0.02em;
+  text-shadow: 0 0 3px #000, 0 0 5px #000;
+}
+
+.globe-label-country {
+  font-size: 13px;
+  font-weight: 600;
+  color: #e9eefc;
+}
+
+.globe-label-region {
+  font-size: 11px;
+  font-weight: 500;
+  color: #c3cce4;
+}
+
+.globe-label-city {
+  font-size: 10px;
+  font-weight: 400;
+  color: #9aa6c4;
+}
+
+.globe-label-site {
+  font-size: 11px;
+  font-weight: 700;
+  color: #7fc4ff;
+}
+
+@media (max-width: 1024px) {
+  .info-panel {
+    width: 300px;
+  }
+  .controls-panel,
+  .charts-panel {
+    width: 262px;
+  }
+}
+
+@media (max-width: 680px) {
+  .hud-header {
+    top: 12px;
+    left: 12px;
+    right: 12px;
+    max-width: none;
+  }
+  .panel {
+    left: 12px;
+    right: 12px;
+    width: auto;
+  }
+  .controls-panel {
+    top: 96px;
+    max-height: 40vh;
+  }
+  .info-panel {
+    bottom: 12px;
+    max-height: 42vh;
+  }
+  .charts-panel {
+    display: none;
+  }
+}
