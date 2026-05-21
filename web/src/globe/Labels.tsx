@@ -1,82 +1,106 @@
-import { useRef, useState } from 'react';
+import { useMemo, useRef } from 'react';
 import { Html } from '@react-three/drei';
 import { useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 
 import { LAUNCH_SITES } from '../engine';
-import { CITIES } from './cities';
 import { GLOBE_RADIUS, latLngToVector3 } from './geo';
+import { PLACES, type PlaceTier } from './places';
 
-// City labels appear once the camera moves closer than this distance.
-const CITY_LABEL_DISTANCE = GLOBE_RADIUS * 3;
+// Camera distance below which each tier of label becomes visible. Country
+// labels are effectively always shown; finer tiers appear as the view zooms.
+const TIER_DISTANCE: Record<PlaceTier, number> = {
+  country: 100,
+  region: 6.6,
+  city: 4.6,
+};
 
-interface GlobeLabelProps {
+const SITE_LABEL_DISTANCE = 100;
+const PLACE_LABEL_RADIUS = GLOBE_RADIUS * 1.02;
+const SITE_LABEL_RADIUS = GLOBE_RADIUS * 1.04;
+
+interface LabelProps {
   position: THREE.Vector3;
   text: string;
-  variant: 'site' | 'city';
+  className: string;
+  visibleDistance: number;
 }
 
-function GlobeLabel({ position, text, variant }: GlobeLabelProps) {
+/**
+ * A name label fixed to a point on the globe. It keeps a constant screen
+ * size and hides when it faces away from the camera or the view is too far
+ * out for its tier.
+ */
+function Label({ position, text, className, visibleDistance }: LabelProps) {
+  const spanRef = useRef<HTMLSpanElement>(null);
+  const { camera } = useThree();
+  const normal = useMemo(() => position.clone().normalize(), [position]);
+
+  useFrame(() => {
+    const span = spanRef.current;
+    if (!span) {
+      return;
+    }
+    const distance = camera.position.length();
+    const facing = normal.dot(camera.position) / distance > 0.12;
+    span.style.visibility =
+      facing && distance < visibleDistance ? 'visible' : 'hidden';
+  });
+
   return (
-    <Html
-      position={position}
-      center
-      occlude
-      distanceFactor={9}
-      zIndexRange={[20, 0]}
-      style={{ pointerEvents: 'none' }}
-    >
-      <span className={`globe-label globe-label-${variant}`}>{text}</span>
+    <Html position={position} center style={{ pointerEvents: 'none' }}>
+      <span ref={spanRef} className={className}>
+        {text}
+      </span>
     </Html>
   );
 }
 
-/** Always visible name labels for the catalogued launch sites. */
-export function LaunchSiteLabels() {
+/** Tiered country, region, and city labels plus launch site labels. */
+export function GlobeLabels() {
+  const placeLabels = useMemo(
+    () =>
+      PLACES.map((place) => ({
+        key: `${place.tier}:${place.name}`,
+        position: latLngToVector3(place.lat, place.lng, PLACE_LABEL_RADIUS),
+        text: place.name,
+        className: `globe-label globe-label-${place.tier}`,
+        visibleDistance: TIER_DISTANCE[place.tier],
+      })),
+    [],
+  );
+  const siteLabels = useMemo(
+    () =>
+      LAUNCH_SITES.map((site) => ({
+        key: site.name,
+        position: latLngToVector3(
+          site.latitude,
+          site.longitude,
+          SITE_LABEL_RADIUS,
+        ),
+        text: site.name,
+      })),
+    [],
+  );
+
   return (
     <group>
-      {LAUNCH_SITES.map((site) => (
-        <GlobeLabel
-          key={site.name}
-          position={latLngToVector3(
-            site.latitude,
-            site.longitude,
-            GLOBE_RADIUS * 1.03,
-          )}
-          text={site.name}
-          variant="site"
+      {placeLabels.map((label) => (
+        <Label
+          key={label.key}
+          position={label.position}
+          text={label.text}
+          className={label.className}
+          visibleDistance={label.visibleDistance}
         />
       ))}
-    </group>
-  );
-}
-
-/** Major city name labels that appear when the view is zoomed in. */
-export function CityLabels() {
-  const { camera } = useThree();
-  const [near, setNear] = useState(false);
-  const nearRef = useRef(false);
-
-  useFrame(() => {
-    const isNear = camera.position.length() < CITY_LABEL_DISTANCE;
-    if (isNear !== nearRef.current) {
-      nearRef.current = isNear;
-      setNear(isNear);
-    }
-  });
-
-  if (!near) {
-    return null;
-  }
-
-  return (
-    <group>
-      {CITIES.map((city) => (
-        <GlobeLabel
-          key={city.name}
-          position={latLngToVector3(city.lat, city.lng, GLOBE_RADIUS * 1.02)}
-          text={city.name}
-          variant="city"
+      {siteLabels.map((label) => (
+        <Label
+          key={label.key}
+          position={label.position}
+          text={label.text}
+          className="globe-label globe-label-site"
+          visibleDistance={SITE_LABEL_DISTANCE}
         />
       ))}
     </group>
