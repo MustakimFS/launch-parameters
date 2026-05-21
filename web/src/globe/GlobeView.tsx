@@ -4,9 +4,9 @@ import { OrbitControls, Stars } from '@react-three/drei';
 
 import { Earth } from './Earth';
 import { Graticule } from './Graticule';
+import { GlobeLabels } from './Labels';
 import { LaunchSiteMarkers } from './LaunchSiteMarkers';
 import { SelectedMarker } from './SelectedMarker';
-import { CityLabels, LaunchSiteLabels } from './Labels';
 import { GLOBE_RADIUS, type GeoPoint } from './geo';
 
 interface GlobeViewProps {
@@ -27,8 +27,7 @@ export function GlobeView({ selected, onSelect }: GlobeViewProps) {
       </Suspense>
       <Graticule />
       <LaunchSiteMarkers onSelect={onSelect} />
-      <LaunchSiteLabels />
-      <CityLabels />
+      <GlobeLabels />
       {selected ? <SelectedMarker point={selected} /> : null}
       <OrbitControls
         enablePan={false}

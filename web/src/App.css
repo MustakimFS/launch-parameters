@@ -33,7 +33,7 @@
   pointer-events: auto;
   align-self: flex-start;
   width: 340px;
-  max-height: 68vh;
+  max-height: 72vh;
   overflow-y: auto;
   background: rgba(22, 29, 51, 0.92);
   border: 1px solid #2a3350;
@@ -90,19 +90,50 @@
   line-height: 1.5;
 }
 
+.clear-button {
+  margin-top: 16px;
+  width: 100%;
+  padding: 9px 12px;
+  font: inherit;
+  font-size: 13px;
+  color: #cdd6ee;
+  background: #243154;
+  border: 1px solid #3a4a72;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.clear-button:hover {
+  background: #2c3a63;
+}
+
 .globe-label {
   white-space: nowrap;
   user-select: none;
-  font-size: 12px;
-  text-shadow: 0 0 4px #000, 0 0 5px #000;
+  letter-spacing: 0.02em;
+  text-shadow: 0 0 3px #000, 0 0 5px #000;
 }
 
-.globe-label-site {
-  color: #cfe3ff;
+.globe-label-country {
+  font-size: 13px;
   font-weight: 600;
+  color: #e9eefc;
+}
+
+.globe-label-region {
+  font-size: 11px;
+  font-weight: 500;
+  color: #c3cce4;
 }
 
 .globe-label-city {
-  color: #aab6d4;
+  font-size: 10px;
   font-weight: 400;
+  color: #9aa6c4;
+}
+
+.globe-label-site {
+  font-size: 11px;
+  font-weight: 700;
+  color: #7fc4ff;
 }

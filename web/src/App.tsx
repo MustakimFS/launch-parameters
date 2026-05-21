@@ -104,6 +104,13 @@ export default function App() {
               ) : (
                 <p className="hint">{readout.message}</p>
               )}
+              <button
+                className="clear-button"
+                type="button"
+                onClick={() => setSelected(null)}
+              >
+                Clear selection
+              </button>
             </>
           ) : (
             <>

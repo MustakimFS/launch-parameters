@@ -13,6 +13,7 @@ interface EarthProps {
 export function Earth({ onSelect }: EarthProps) {
   const texture = useTexture(earthDayUrl);
   texture.colorSpace = THREE.SRGBColorSpace;
+  texture.anisotropy = 8;
 
   const handleClick = (event: ThreeEvent<MouseEvent>) => {
     event.stopPropagation();
