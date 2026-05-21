@@ -86,6 +86,7 @@ from the exported CSV datasets.
     tests/                  Unit tests
     exports/                Sample generated datasets
     charts/                 Sample rendered charts
+    web/                    Interactive web application
 
 ## Physics model
 
@@ -102,9 +103,10 @@ for window planning and is refined in later work with real ephemeris data.
 ## Roadmap
 
 The computation core, the chart renderer, and the Power BI package are the
-first stage of the project. Planned work rebuilds the interface as an
-interactive web application with a 3D globe, live data sources, and a
-hostable dashboard.
+analysis stage of the project. The `web/` folder is an interactive web
+application that rebuilds the interface with a 3D globe, mission controls, an
+animated trajectory, analysis charts, and live data sources. See
+`web/README.md` for the web application.
 
 ## Data sources
 

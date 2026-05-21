@@ -262,3 +262,38 @@
   font-weight: 700;
   color: #7fc4ff;
 }
+
+@media (max-width: 1024px) {
+  .info-panel {
+    width: 300px;
+  }
+  .controls-panel,
+  .charts-panel {
+    width: 262px;
+  }
+}
+
+@media (max-width: 680px) {
+  .hud-header {
+    top: 12px;
+    left: 12px;
+    right: 12px;
+    max-width: none;
+  }
+  .panel {
+    left: 12px;
+    right: 12px;
+    width: auto;
+  }
+  .controls-panel {
+    top: 96px;
+    max-height: 40vh;
+  }
+  .info-panel {
+    bottom: 12px;
+    max-height: 42vh;
+  }
+  .charts-panel {
+    display: none;
+  }
+}
