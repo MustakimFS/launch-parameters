@@ -7,12 +7,14 @@
 .globe-layer {
   position: absolute;
   inset: 0;
+  z-index: 1;
 }
 
 .hud {
   position: absolute;
   inset: 0;
   pointer-events: none;
+  z-index: 2;
 }
 
 .hud-header {
@@ -35,11 +37,10 @@
 .panel {
   position: absolute;
   pointer-events: auto;
-  background: rgba(22, 29, 51, 0.92);
+  background: #161d33;
   border: 1px solid #2a3350;
   border-radius: 12px;
   padding: 20px;
-  backdrop-filter: blur(6px);
 }
 
 .info-panel {
