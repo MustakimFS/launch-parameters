@@ -3,6 +3,7 @@ import { useMemo, useState } from 'react';
 import type { ScenarioResult } from './engine';
 import { GlobeView } from './globe/GlobeView';
 import { nearestLaunchSite, type GeoPoint } from './globe/geo';
+import type { TrajectoryPlan } from './globe/orbitPath';
 import { DEFAULT_MISSION_CONFIG, type MissionConfig } from './mission/missionConfig';
 import { MissionControls } from './mission/MissionControls';
 import { solveMission } from './mission/solveMission';
@@ -38,11 +39,39 @@ export default function App() {
     () => (selected ? solveMission(selected, config) : null),
     [selected, config],
   );
+  const trajectory = useMemo<TrajectoryPlan | null>(() => {
+    if (!selected) {
+      return null;
+    }
+    if (config.destination.kind === 'orbit') {
+      const minInc = Math.abs(selected.lat);
+      const inclination = Math.min(
+        Math.max(config.destination.inclinationDeg, minInc),
+        180 - minInc,
+      );
+      return {
+        point: selected,
+        altitudeKm: config.destination.altitudeKm,
+        inclinationDeg: inclination,
+        mode: 'orbit',
+      };
+    }
+    return {
+      point: selected,
+      altitudeKm: 200,
+      inclinationDeg: Math.abs(selected.lat),
+      mode: 'escape',
+    };
+  }, [selected, config]);
 
   return (
     <div className="app">
       <div className="globe-layer">
-        <GlobeView selected={selected} onSelect={setSelected} />
+        <GlobeView
+          selected={selected}
+          trajectory={trajectory}
+          onSelect={setSelected}
+        />
       </div>
       <div className="hud">
         <header className="hud-header">
