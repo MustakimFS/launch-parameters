@@ -17,6 +17,7 @@ export interface MissionReadout {
 export function solveMission(
   point: GeoPoint,
   config: MissionConfig,
+  elevationM = 0,
 ): MissionReadout {
   let target: MissionTarget;
   let inclinationUsed: number | undefined;
@@ -43,6 +44,7 @@ export function solveMission(
         name: 'Selected location',
         latitude: point.lat,
         longitude: point.lng,
+        elevation: elevationM,
       },
       payloadMass: config.payloadKg,
       target,
