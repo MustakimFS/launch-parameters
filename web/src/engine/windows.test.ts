@@ -37,4 +37,13 @@ describe('launch windows', () => {
     const start = new Date(Date.UTC(2025, 5, 1));
     expect(() => earthOrbitLaunchWindows(start, 60, 0, 20)).toThrow();
   });
+
+  it('returns continuous windows for an equatorial orbit', () => {
+    const start = new Date(Date.UTC(2025, 5, 1));
+    const windows = earthOrbitLaunchWindows(start, 0, 10, 0);
+    expect(windows.length).toBeGreaterThan(0);
+    for (const window of windows) {
+      expect(window.time.getTime()).toBeGreaterThanOrEqual(start.getTime());
+    }
+  });
 });

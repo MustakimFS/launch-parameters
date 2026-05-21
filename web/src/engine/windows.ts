@@ -75,7 +75,22 @@ export function earthOrbitLaunchWindows(
 ): LaunchWindow[] {
   const sinLat = Math.sin(toRadians(latitudeDeg));
   const sinInc = Math.sin(toRadians(inclinationDeg));
-  if (sinInc === 0 || Math.abs(sinLat / sinInc) > 1) {
+
+  // An equatorial orbit is reachable only from the equator, where the launch
+  // site always lies in the orbital plane, so opportunities are continuous.
+  if (Math.abs(sinInc) < 1e-9) {
+    const windows: LaunchWindow[] = [];
+    const step = MS_PER_DAY / count;
+    for (let cycle = 0; cycle < count; cycle += 1) {
+      windows.push({
+        time: new Date(start.getTime() + cycle * step),
+        crossing: 'ascending',
+      });
+    }
+    return windows;
+  }
+
+  if (Math.abs(sinLat / sinInc) > 1) {
     throw new Error(
       `inclination ${inclinationDeg.toFixed(2)} deg cannot be reached ` +
         `from latitude ${latitudeDeg.toFixed(2)} deg`,
