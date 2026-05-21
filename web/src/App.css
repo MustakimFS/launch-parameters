@@ -12,11 +12,14 @@
 .hud {
   position: absolute;
   inset: 0;
-  padding: 28px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
   pointer-events: none;
+}
+
+.hud-header {
+  position: absolute;
+  top: 28px;
+  left: 28px;
+  max-width: 360px;
 }
 
 .hud-header h1 {
@@ -30,16 +33,29 @@
 }
 
 .panel {
+  position: absolute;
   pointer-events: auto;
-  align-self: flex-start;
-  width: 340px;
-  max-height: 72vh;
-  overflow-y: auto;
   background: rgba(22, 29, 51, 0.92);
   border: 1px solid #2a3350;
   border-radius: 12px;
   padding: 20px;
   backdrop-filter: blur(6px);
+}
+
+.info-panel {
+  left: 28px;
+  bottom: 28px;
+  width: 340px;
+  max-height: 56vh;
+  overflow-y: auto;
+}
+
+.controls-panel {
+  top: 28px;
+  right: 28px;
+  width: 300px;
+  max-height: 84vh;
+  overflow-y: auto;
 }
 
 .panel h2 {
@@ -48,11 +64,15 @@
 }
 
 .panel-subhead {
-  margin-top: 18px;
+  margin-top: 20px;
 }
 
 .readout {
   margin: 0;
+}
+
+.readout + .readout {
+  margin-top: 4px;
 }
 
 .row {
@@ -83,11 +103,62 @@
   line-height: 1.5;
 }
 
-.note {
-  margin: 14px 0 0;
-  color: #6b779b;
+.control {
+  display: block;
+  margin-bottom: 16px;
+}
+
+.control-head {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 6px;
+  font-size: 13px;
+  color: #9aa6c4;
+}
+
+.control-value {
+  color: #e6ebf5;
+  font-variant-numeric: tabular-nums;
+}
+
+.control input[type='range'] {
+  width: 100%;
+  accent-color: #4f9cff;
+}
+
+.control select {
+  width: 100%;
+  padding: 7px 8px;
+  font: inherit;
+  font-size: 13px;
+  color: #e6ebf5;
+  background: #1c2540;
+  border: 1px solid #3a4a72;
+  border-radius: 8px;
+}
+
+.segmented {
+  display: flex;
+  gap: 6px;
+}
+
+.segmented button {
+  flex: 1;
+  padding: 8px 6px;
+  font: inherit;
   font-size: 12px;
-  line-height: 1.5;
+  color: #9aa6c4;
+  background: #1c2540;
+  border: 1px solid #3a4a72;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.segmented button.segmented-on {
+  color: #08101f;
+  background: #4f9cff;
+  border-color: #4f9cff;
+  font-weight: 600;
 }
 
 .clear-button {

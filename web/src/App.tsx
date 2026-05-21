@@ -3,11 +3,9 @@ import { useMemo, useState } from 'react';
 import type { ScenarioResult } from './engine';
 import { GlobeView } from './globe/GlobeView';
 import { nearestLaunchSite, type GeoPoint } from './globe/geo';
-import {
-  DEFAULT_ALTITUDE_KM,
-  DEFAULT_PAYLOAD_KG,
-  launchAtPoint,
-} from './globe/launchAtPoint';
+import { DEFAULT_MISSION_CONFIG, type MissionConfig } from './mission/missionConfig';
+import { MissionControls } from './mission/MissionControls';
+import { solveMission } from './mission/solveMission';
 import './App.css';
 
 function Row({ label, value }: { label: string; value: string }) {
@@ -29,13 +27,16 @@ function formatWindow(result: ScenarioResult): string {
 
 export default function App() {
   const [selected, setSelected] = useState<GeoPoint | null>(null);
+  const [config, setConfig] = useState<MissionConfig>(DEFAULT_MISSION_CONFIG);
+
+  const minInclination = selected ? Math.abs(selected.lat) : 0;
   const nearest = useMemo(
     () => (selected ? nearestLaunchSite(selected) : null),
     [selected],
   );
   const readout = useMemo(
-    () => (selected ? launchAtPoint(selected) : null),
-    [selected],
+    () => (selected ? solveMission(selected, config) : null),
+    [selected, config],
   );
 
   return (
@@ -46,9 +47,16 @@ export default function App() {
       <div className="hud">
         <header className="hud-header">
           <h1>Launch Parameters</h1>
-          <p>Rotate the globe and click any point to get its launch parameters.</p>
+          <p>Click any point on the globe, then tune the mission.</p>
         </header>
-        <section className="panel">
+
+        <MissionControls
+          config={config}
+          minInclination={minInclination}
+          onChange={setConfig}
+        />
+
+        <section className="panel info-panel">
           {selected && nearest && readout ? (
             <>
               <h2>Selected location</h2>
@@ -68,10 +76,12 @@ export default function App() {
                 <>
                   <h2 className="panel-subhead">Launch parameters</h2>
                   <dl className="readout">
-                    <Row
-                      label="Orbit inclination"
-                      value={`${Math.abs(selected.lat).toFixed(2)} deg`}
-                    />
+                    {readout.inclinationUsed !== undefined ? (
+                      <Row
+                        label="Orbit inclination"
+                        value={`${readout.inclinationUsed.toFixed(1)} deg`}
+                      />
+                    ) : null}
                     <Row
                       label="Launch azimuth"
                       value={`${readout.result.launchAzimuth.toFixed(2)} deg`}
@@ -79,6 +89,14 @@ export default function App() {
                     <Row
                       label="Rotation assist"
                       value={`${readout.result.rotationAssist.toFixed(0)} m/s`}
+                    />
+                    <Row
+                      label="Ascent delta-v"
+                      value={`${(readout.result.ascentDeltaV / 1000).toFixed(2)} km/s`}
+                    />
+                    <Row
+                      label="Transfer delta-v"
+                      value={`${(readout.result.transferDeltaV / 1000).toFixed(2)} km/s`}
                     />
                     <Row
                       label="Total delta-v"
@@ -91,15 +109,30 @@ export default function App() {
                       ).toLocaleString()} kg`}
                     />
                     <Row
+                      label="Gross liftoff mass"
+                      value={`${Math.round(
+                        readout.result.propellant.grossLiftoffMass,
+                      ).toLocaleString()} kg`}
+                    />
+                    <Row
                       label="Next launch window"
                       value={formatWindow(readout.result)}
                     />
                   </dl>
-                  <p className="note">
-                    Default mission: {DEFAULT_PAYLOAD_KG.toLocaleString()} kg
-                    payload to a {DEFAULT_ALTITUDE_KM} km orbit at the minimum
-                    inclination. Adjustable controls arrive in the next feature.
-                  </p>
+                  {readout.result.interplanetary ? (
+                    <dl className="readout">
+                      <Row
+                        label="Transfer time"
+                        value={`${(
+                          readout.result.interplanetary.transferTime / 86400
+                        ).toFixed(0)} days`}
+                      />
+                      <Row
+                        label="Departure phase"
+                        value={`${readout.result.interplanetary.phaseAngle.toFixed(1)} deg`}
+                      />
+                    </dl>
+                  ) : null}
                 </>
               ) : (
                 <p className="hint">{readout.message}</p>
