@@ -1,5 +1,7 @@
 import { useMemo, useState } from 'react';
 
+import { ChartsPanel } from './charts/Charts';
+import { payloadSweep } from './charts/sweep';
 import type { ScenarioResult } from './engine';
 import { GlobeView } from './globe/GlobeView';
 import { nearestLaunchSite, type GeoPoint } from './globe/geo';
@@ -38,6 +40,11 @@ export default function App() {
   const readout = useMemo(
     () => (selected ? solveMission(selected, config) : null),
     [selected, config],
+  );
+  const sweep = useMemo(
+    () =>
+      selected && readout?.ok ? payloadSweep(selected, config) : [],
+    [selected, config, readout],
   );
   const trajectory = useMemo<TrajectoryPlan | null>(() => {
     if (!selected) {
@@ -184,6 +191,10 @@ export default function App() {
             </>
           )}
         </section>
+
+        {readout?.ok && readout.result ? (
+          <ChartsPanel result={readout.result} sweep={sweep} />
+        ) : null}
       </div>
     </div>
   );
