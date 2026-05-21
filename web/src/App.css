@@ -40,14 +40,14 @@
   background: #161d33;
   border: 1px solid #2a3350;
   border-radius: 12px;
-  padding: 20px;
+  padding: 16px;
 }
 
 .info-panel {
   left: 28px;
   bottom: 28px;
   width: 340px;
-  max-height: 56vh;
+  max-height: 46vh;
   overflow-y: auto;
 }
 
@@ -68,12 +68,12 @@
 }
 
 .panel h2 {
-  margin: 0 0 12px;
-  font-size: 16px;
+  margin: 0 0 8px;
+  font-size: 15px;
 }
 
 .panel-subhead {
-  margin-top: 20px;
+  margin-top: 14px;
 }
 
 .readout {
@@ -88,7 +88,8 @@
   display: flex;
   justify-content: space-between;
   gap: 16px;
-  padding: 7px 0;
+  padding: 4px 0;
+  font-size: 13px;
   border-bottom: 1px solid #2a3350;
 }
 
@@ -114,7 +115,7 @@
 
 .control {
   display: block;
-  margin-bottom: 16px;
+  margin-bottom: 12px;
 }
 
 .control-head {
@@ -171,7 +172,7 @@
 }
 
 .clear-button {
-  margin-top: 16px;
+  margin-top: 12px;
   width: 100%;
   padding: 9px 12px;
   font: inherit;
