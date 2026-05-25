@@ -21,7 +21,7 @@ interface GlobeViewProps {
 export function GlobeView({ selected, trajectory, onSelect }: GlobeViewProps) {
   return (
     <Canvas camera={{ position: [0, 1.6, 6.2], fov: 45 }} dpr={[1, 2]}>
-      <color attach="background" args={['#05070f']} />
+      <color attach="background" args={['#0a0a0c']} />
       <ambientLight intensity={1.05} />
       <directionalLight position={[5, 3, 5]} intensity={0.8} />
       <Stars radius={90} depth={45} count={2600} factor={3} fade speed={0.4} />

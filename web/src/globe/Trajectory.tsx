@@ -44,7 +44,7 @@ export function Trajectory({ plan }: TrajectoryProps) {
   return (
     <group>
       <Line points={ascent} color="#ffd24a" lineWidth={2.4} />
-      <Line points={ring} color="#4f9cff" lineWidth={1.8} />
+      <Line points={ring} color="#9a9aa0" lineWidth={1.8} />
       {escape ? <Line points={escape} color="#ff7a59" lineWidth={2.4} /> : null}
       <mesh ref={dotRef}>
         <sphereGeometry args={[0.05, 16, 16]} />

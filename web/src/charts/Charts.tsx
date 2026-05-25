@@ -73,14 +73,14 @@ function LineChart({ data }: { data: SweepPoint[] }) {
 
   return (
     <svg className="chart-line" viewBox={`0 0 ${width} ${height}`}>
-      <path d={path} fill="none" stroke="#4f9cff" strokeWidth={2} />
+      <path d={path} fill="none" stroke="#9a9aa0" strokeWidth={2} />
       {data.map((point) => (
         <circle
           key={point.payloadKg}
           cx={projectX(point.payloadKg)}
           cy={projectY(point.propellantKg)}
           r={2.6}
-          fill="#4f9cff"
+          fill="#9a9aa0"
         />
       ))}
     </svg>
@@ -112,12 +112,12 @@ export function ChartsPanel({ result, sweep }: ChartsPanelProps) {
             {
               label: `Ascent ${(ascent / 1000).toFixed(1)} km/s`,
               value: ascent,
-              color: '#4f9cff',
+              color: '#5a5a62',
             },
             {
               label: `Transfer ${(transfer / 1000).toFixed(1)} km/s`,
               value: Math.max(transfer, 1),
-              color: '#ff7a59',
+              color: '#a8a8b0',
             },
           ]}
         />
@@ -127,9 +127,9 @@ export function ChartsPanel({ result, sweep }: ChartsPanelProps) {
         <span className="chart-title">Liftoff mass breakdown</span>
         <StackedBar
           segments={[
-            { label: 'Payload', value: payload, color: '#36c5a8' },
-            { label: 'Propellant', value: propellant, color: '#4f9cff' },
-            { label: 'Structure', value: structure, color: '#8893b5' },
+            { label: 'Payload', value: payload, color: '#4a4a52' },
+            { label: 'Propellant', value: propellant, color: '#7a7a82' },
+            { label: 'Structure', value: structure, color: '#a8a8b0' },
           ]}
         />
       </div>

@@ -24,7 +24,7 @@ export function LaunchSiteMarkers({ onSelect }: LaunchSiteMarkersProps) {
         return (
           <mesh key={site.name} position={position} onClick={handleClick}>
             <sphereGeometry args={[0.03, 14, 14]} />
-            <meshBasicMaterial color="#4f9cff" />
+            <meshBasicMaterial color="#ffffff" />
           </mesh>
         );
       })}
