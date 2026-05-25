@@ -34,7 +34,7 @@ export function Graticule() {
   return (
     <group>
       {lines.map((points, index) => (
-        <Line key={index} points={points} color="#26406e" lineWidth={0.6} />
+        <Line key={index} points={points} color="#3a3a44" lineWidth={0.6} />
       ))}
     </group>
   );

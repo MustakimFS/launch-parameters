@@ -46,9 +46,9 @@ export function Earth({ onSelect }: EarthProps) {
       <mesh scale={1.16}>
         <sphereGeometry args={[GLOBE_RADIUS, 32, 32]} />
         <meshBasicMaterial
-          color="#4f9cff"
+          color="#b8d4ec"
           transparent
-          opacity={0.12}
+          opacity={0.22}
           side={THREE.BackSide}
         />
       </mesh>
