@@ -1,6 +1,7 @@
 import { Suspense } from 'react';
 import { Canvas } from '@react-three/fiber';
 import { OrbitControls, Stars } from '@react-three/drei';
+import * as THREE from 'three';
 
 import { Earth } from './Earth';
 import { Graticule } from './Graticule';
@@ -23,7 +24,10 @@ export function GlobeView({ selected, trajectory, onSelect }: GlobeViewProps) {
     <Canvas
       camera={{ position: [0, 1.6, 6.2], fov: 45 }}
       dpr={[1, 2]}
-      gl={{ alpha: true }}
+      gl={{ alpha: true, premultipliedAlpha: false, antialias: true }}
+      onCreated={({ gl }) => {
+        gl.setClearColor(new THREE.Color(0x000000), 0);
+      }}
     >
       <ambientLight intensity={1.05} />
       <directionalLight position={[5, 3, 5]} intensity={0.8} />
