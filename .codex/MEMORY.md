@@ -1,0 +1,46 @@
+# Launch Parameters Memory
+
+## Project Shape
+
+- Python package and CLI live in `launch_parameters/`.
+- Python tests live in `tests/`.
+- Vite React TypeScript app lives in `web/`.
+- Web physics engine lives in `web/src/engine/`.
+- Globe scene lives in `web/src/globe/`.
+- Mission controls and scenario adapter live in `web/src/mission/`.
+- Analysis charts live in `web/src/charts/`.
+- Power BI source assets live in `powerbi/`.
+
+## Common Commands
+
+From the repository root:
+
+```powershell
+python -m pytest
+```
+
+From `web/`:
+
+```powershell
+npm run dev
+npm run test
+npm run build
+```
+
+## Current UI Notes
+
+- The app is a full-screen Three.js canvas with absolutely positioned HUD
+  panels in `web/src/App.css`.
+- HUD panels use the `.panel` class; temporary visual debugging can be done by
+  changing `.panel` to a loud color, then reverting before commit.
+- `GlobeLabels` is currently not mounted from `GlobeView`. The previous label
+  layer caused black rectangular artifacts when zoomed in and after selecting a
+  location on the globe.
+- When testing visual fixes, check both a zoomed-in globe view and the state
+  after clicking a globe point.
+
+## Commit Hygiene
+
+- Do not commit generated screenshots from `ss/`.
+- Do not commit temporary debug colors.
+- Keep commit messages plain and project-focused.

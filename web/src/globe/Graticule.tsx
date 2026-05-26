@@ -1,5 +1,4 @@
 import { useMemo } from 'react';
-import { Line } from '@react-three/drei';
 import * as THREE from 'three';
 
 import { GLOBE_RADIUS, latLngToVector3 } from './geo';
@@ -30,12 +29,22 @@ function buildGraticule(): THREE.Vector3[][] {
 
 /** The latitude and longitude grid drawn over the globe. */
 export function Graticule() {
-  const lines = useMemo(buildGraticule, []);
-  return (
-    <group>
-      {lines.map((points, index) => (
-        <Line key={index} points={points} color="#3a3a44" lineWidth={0.6} />
-      ))}
-    </group>
-  );
+  const graticule = useMemo(() => {
+    const group = new THREE.Group();
+    const material = new THREE.LineBasicMaterial({
+      color: '#4b6574',
+      transparent: true,
+      opacity: 0.68,
+      depthWrite: false,
+    });
+
+    for (const points of buildGraticule()) {
+      const geometry = new THREE.BufferGeometry().setFromPoints(points);
+      group.add(new THREE.Line(geometry, material));
+    }
+
+    return group;
+  }, []);
+
+  return <primitive object={graticule} />;
 }

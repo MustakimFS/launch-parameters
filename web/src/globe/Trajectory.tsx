@@ -1,5 +1,4 @@
 import { useMemo, useRef } from 'react';
-import { Line } from '@react-three/drei';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 
@@ -14,6 +13,27 @@ import {
 
 interface TrajectoryProps {
   plan: TrajectoryPlan;
+}
+
+function PathLine({
+  points,
+  color,
+}: {
+  points: THREE.Vector3[];
+  color: string;
+}) {
+  const line = useMemo(() => {
+    const geometry = new THREE.BufferGeometry().setFromPoints(points);
+    const material = new THREE.LineBasicMaterial({
+      color,
+      transparent: true,
+      opacity: 0.92,
+      depthWrite: false,
+    });
+    return new THREE.Line(geometry, material);
+  }, [points, color]);
+
+  return <primitive object={line} />;
 }
 
 /** Draws the orbit, the ascent path, and a moving vehicle marker. */
@@ -43,9 +63,9 @@ export function Trajectory({ plan }: TrajectoryProps) {
 
   return (
     <group>
-      <Line points={ascent} color="#ffd24a" lineWidth={2.4} />
-      <Line points={ring} color="#9a9aa0" lineWidth={1.8} />
-      {escape ? <Line points={escape} color="#ff7a59" lineWidth={2.4} /> : null}
+      <PathLine points={ascent} color="#ffd24a" />
+      <PathLine points={ring} color="#b6c8d8" />
+      {escape ? <PathLine points={escape} color="#ff8b6b" /> : null}
       <mesh ref={dotRef}>
         <sphereGeometry args={[0.05, 16, 16]} />
         <meshBasicMaterial color="#ffffff" />

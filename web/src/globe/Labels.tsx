@@ -1,5 +1,5 @@
 import { useMemo, useRef } from 'react';
-import { Html } from '@react-three/drei';
+import { Text } from '@react-three/drei';
 import { useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 
@@ -18,14 +18,21 @@ const SITE_LABEL_DISTANCE = 100;
 const PLACE_LABEL_RADIUS = GLOBE_RADIUS * 1.02;
 const SITE_LABEL_RADIUS = GLOBE_RADIUS * 1.04;
 const COLLISION_PADDING = 3;
-const LABEL_HEIGHT = 15;
+const FONT_SIZES: Record<PlaceTier | 'site', number> = {
+  country: 13,
+  region: 11,
+  city: 10,
+  site: 11,
+};
 
 interface LabelEntry {
   key: string;
   position: THREE.Vector3;
   normal: THREE.Vector3;
   text: string;
-  className: string;
+  kind: PlaceTier | 'site';
+  color: string;
+  fontWeight: number;
   priority: number;
   visibleDistance: number;
 }
@@ -57,7 +64,7 @@ export function GlobeLabels() {
   const { camera, size } = useThree();
 
   const labels = useMemo<LabelEntry[]>(() => {
-    const sites = LAUNCH_SITES.map((site) => {
+    const sites: LabelEntry[] = LAUNCH_SITES.map((site) => {
       const position = latLngToVector3(
         site.latitude,
         site.longitude,
@@ -68,12 +75,14 @@ export function GlobeLabels() {
         position,
         normal: position.clone().normalize(),
         text: site.name,
-        className: 'globe-label globe-label-site',
+        kind: 'site' as const,
+        color: '#ffffff',
+        fontWeight: 700,
         priority: 0,
         visibleDistance: SITE_LABEL_DISTANCE,
       };
     });
-    const places = PLACES.map((place) => {
+    const places: LabelEntry[] = PLACES.map((place) => {
       const position = latLngToVector3(
         place.lat,
         place.lng,
@@ -86,7 +95,15 @@ export function GlobeLabels() {
         position,
         normal: position.clone().normalize(),
         text: place.name,
-        className: `globe-label globe-label-${place.tier}`,
+        kind: place.tier,
+        color:
+          place.tier === 'country'
+            ? '#e6e6ec'
+            : place.tier === 'region'
+              ? '#bdbdc4'
+              : '#9a9aa0',
+        fontWeight:
+          place.tier === 'country' ? 600 : place.tier === 'region' ? 500 : 400,
         priority,
         visibleDistance: TIER_DISTANCE[place.tier],
       };
@@ -94,8 +111,7 @@ export function GlobeLabels() {
     return [...sites, ...places];
   }, []);
 
-  const spans = useRef<(HTMLSpanElement | null)[]>([]);
-  const widths = useRef<number[]>([]);
+  const groups = useRef<(THREE.Group | null)[]>([]);
   const projected = useRef(new THREE.Vector3());
 
   useFrame(() => {
@@ -103,33 +119,31 @@ export function GlobeLabels() {
     const candidates: LabelBox[] = [];
 
     for (let index = 0; index < labels.length; index += 1) {
-      const span = spans.current[index];
+      const group = groups.current[index];
       const label = labels[index];
-      if (!span) {
+      if (!group) {
         continue;
-      }
-      if (!widths.current[index]) {
-        widths.current[index] = span.offsetWidth || 0;
       }
       const facing = label.normal.dot(camera.position) / distance > 0.12;
       if (!facing || distance >= label.visibleDistance) {
-        span.style.visibility = 'hidden';
+        group.visible = false;
         continue;
       }
       projected.current.copy(label.position).project(camera);
       if (projected.current.z > 1) {
-        span.style.visibility = 'hidden';
+        group.visible = false;
         continue;
       }
       const screenX = (projected.current.x * 0.5 + 0.5) * size.width;
       const screenY = (-projected.current.y * 0.5 + 0.5) * size.height;
-      const width = widths.current[index] || 56;
+      const fontSize = FONT_SIZES[label.kind];
+      const width = Math.max(24, label.text.length * fontSize * 0.62);
       candidates.push({
         index,
         x: screenX - width / 2,
-        y: screenY - LABEL_HEIGHT / 2,
+        y: screenY - fontSize / 2,
         w: width,
-        h: LABEL_HEIGHT,
+        h: fontSize,
         priority: label.priority,
       });
     }
@@ -138,9 +152,20 @@ export function GlobeLabels() {
     const placed: LabelBox[] = [];
     for (const box of candidates) {
       const collides = placed.some((other) => boxesOverlap(box, other));
-      const span = spans.current[box.index];
-      if (span) {
-        span.style.visibility = collides ? 'hidden' : 'visible';
+      const group = groups.current[box.index];
+      if (group) {
+        group.visible = !collides;
+        group.quaternion.copy(camera.quaternion);
+        const cameraDistance = group.position.distanceTo(camera.position);
+        const fov =
+          camera instanceof THREE.PerspectiveCamera
+            ? THREE.MathUtils.degToRad(camera.fov)
+            : THREE.MathUtils.degToRad(45);
+        const worldPerPixel =
+          (2 * Math.tan(fov / 2) * cameraDistance) / size.height;
+        group.scale.setScalar(
+          worldPerPixel * FONT_SIZES[labels[box.index].kind],
+        );
       }
       if (!collides) {
         placed.push(box);
@@ -151,22 +176,25 @@ export function GlobeLabels() {
   return (
     <group>
       {labels.map((label, index) => (
-        <Html
+        <group
           key={label.key}
+          ref={(element) => {
+            groups.current[index] = element;
+          }}
           position={label.position}
-          center
-          zIndexRange={[12, 0]}
-          style={{ pointerEvents: 'none' }}
         >
-          <span
-            ref={(element) => {
-              spans.current[index] = element;
-            }}
-            className={label.className}
+          <Text
+            anchorX="center"
+            anchorY="middle"
+            color={label.color}
+            fontSize={1}
+            fontWeight={label.fontWeight}
+            outlineColor="#000000"
+            outlineWidth={0.08}
           >
             {label.text}
-          </span>
-        </Html>
+          </Text>
+        </group>
       ))}
     </group>
   );
