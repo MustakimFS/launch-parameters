@@ -5,6 +5,7 @@ import * as THREE from 'three';
 
 import { Earth } from './Earth';
 import { Graticule } from './Graticule';
+import { GlobeLabels } from './Labels';
 import { LaunchSiteMarkers } from './LaunchSiteMarkers';
 import { SelectedMarker } from './SelectedMarker';
 import { Trajectory } from './Trajectory';
@@ -36,6 +37,7 @@ export function GlobeView({ selected, trajectory, onSelect }: GlobeViewProps) {
       </Suspense>
       <Graticule />
       <LaunchSiteMarkers onSelect={onSelect} />
+      <GlobeLabels />
       {selected ? <SelectedMarker point={selected} /> : null}
       {trajectory ? <Trajectory plan={trajectory} /> : null}
       <OrbitControls

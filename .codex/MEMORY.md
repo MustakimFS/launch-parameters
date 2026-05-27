@@ -33,9 +33,11 @@ npm run build
   panels in `web/src/App.css`.
 - HUD panels use the `.panel` class; temporary visual debugging can be done by
   changing `.panel` to a loud color, then reverting before commit.
-- `GlobeLabels` is currently not mounted from `GlobeView`. The previous label
-  layer caused black rectangular artifacts when zoomed in and after selecting a
-  location on the globe.
+- `GlobeLabels` is mounted from `GlobeView` and uses Three.js text rather than
+  DOM overlays.
+- Graticule and trajectory paths use native Three.js line primitives. Avoid
+  switching them back to wide-line helper geometry without zoomed/clicked visual
+  testing.
 - When testing visual fixes, check both a zoomed-in globe view and the state
   after clicking a globe point.
 
