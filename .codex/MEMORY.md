@@ -16,7 +16,7 @@
 From the repository root:
 
 ```powershell
-python -m pytest
+python -m unittest discover
 ```
 
 From `web/`:
@@ -35,9 +35,12 @@ npm run build
   changing `.panel` to a loud color, then reverting before commit.
 - `GlobeLabels` is mounted from `GlobeView` and uses Three.js text rather than
   DOM overlays.
+- Launch site markers are screen-size stabilized in `LaunchSiteMarkers.tsx`.
 - Graticule and trajectory paths use native Three.js line primitives. Avoid
   switching them back to wide-line helper geometry without zoomed/clicked visual
   testing.
+- HUD panels use an Earth-blue translucent style and expanded desktop max
+  heights to minimize unnecessary scrolling.
 - When testing visual fixes, check both a zoomed-in globe view and the state
   after clicking a globe point.
 
@@ -46,3 +49,5 @@ npm run build
 - Do not commit generated screenshots from `ss/`.
 - Do not commit temporary debug colors.
 - Keep commit messages plain and project-focused.
+- Before GitHub-ready handoff, scan tracked files for local paths, emails, user
+  names, temporary screenshot names, and debug artifacts.

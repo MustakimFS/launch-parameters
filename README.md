@@ -51,6 +51,17 @@ Write the analysis datasets and render the charts:
 
     python -m launch_parameters --site "Baikonur Cosmodrome" --payload 5000 --altitude 400 --inclination 51.6 --export exports --charts charts
 
+## Test
+
+Run the Python test suite from the project root:
+
+    python -m unittest discover
+
+Run the web app checks from `web/`:
+
+    npm run test
+    npm run build
+
 ## Visualization
 
 The chart renderer produces four PNG images for a scenario:
@@ -87,6 +98,7 @@ from the exported CSV datasets.
     exports/                Sample generated datasets
     charts/                 Sample rendered charts
     web/                    Interactive web application
+    .codex/MEMORY.md        Project context for Codex sessions
 
 ## Physics model
 

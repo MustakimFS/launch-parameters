@@ -14,7 +14,13 @@ planet.
 ## Develop
 
     npm install
-    npm run dev
+    npm run dev -- --host 127.0.0.1 --port 5173
+
+Open `http://127.0.0.1:5173`. For a smoother local check, build and preview
+the production bundle:
+
+    npm run build
+    npm run preview -- --host 127.0.0.1 --port 4173
 
 ## Test and build
 
@@ -44,3 +50,10 @@ lookup fails the app falls back to sea level and an unknown area.
     src/charts/      analysis charts
     src/livedata/    elevation and place name lookups
     src/App.tsx      application shell
+
+## Visual QA
+
+After globe or HUD changes, test the initial view, a zoomed-in globe view, and
+the state after selecting a point. The globe labels use Three.js text, and the
+graticule and trajectory use native Three.js line primitives to avoid rectangular
+WebGL artifacts.

@@ -32,7 +32,7 @@ Create a parameter so the queries can find the data:
 - Name: DataFolder
 - Type: Text
 - Current Value: the full path to the exports folder, for example
-  C:\Users\you\Desktop\Antigravity\launch-parameters\exports
+  C:\path\to\launch-parameters\exports
 
 ## 3. Load the queries
 
