@@ -31,18 +31,18 @@
 
 .hud-header p {
   margin: 0;
-  color: #a2a2aa;
+  color: #a6a6ad;
 }
 
 .panel {
   position: absolute;
   pointer-events: auto;
-  background: rgba(34, 94, 132, 0.92);
-  border: 1px solid rgba(130, 194, 230, 0.72);
+  background: rgba(30, 30, 34, 0.96);
+  border: 1px solid rgba(130, 130, 140, 0.62);
   border-radius: 12px;
   padding: 16px;
-  color: #f2f9ff;
-  box-shadow: 0 16px 36px rgba(2, 10, 18, 0.32);
+  color: #f1f1f4;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.34);
 }
 
 .info-panel {
@@ -92,7 +92,7 @@
   gap: 16px;
   padding: 4px 0;
   font-size: 13px;
-  border-bottom: 1px solid rgba(166, 213, 239, 0.24);
+  border-bottom: 1px solid rgba(156, 156, 166, 0.24);
 }
 
 .row:last-child {
@@ -100,7 +100,7 @@
 }
 
 .row dt {
-  color: #c6dfef;
+  color: #c9c9cf;
 }
 
 .row dd {
@@ -111,13 +111,13 @@
 
 .hint {
   margin: 0;
-  color: #b4d2e3;
+  color: #b9b9c0;
   line-height: 1.5;
 }
 
 .note {
   margin: 14px 0 0;
-  color: #b4d2e3;
+  color: #b9b9c0;
   font-size: 12px;
   line-height: 1.5;
 }
@@ -132,7 +132,7 @@
   justify-content: space-between;
   margin-bottom: 6px;
   font-size: 13px;
-  color: #c6dfef;
+  color: #c9c9cf;
 }
 
 .control-value {
@@ -142,7 +142,7 @@
 
 .control input[type='range'] {
   width: 100%;
-  accent-color: #d6f2ff;
+  accent-color: #dedee4;
 }
 
 .control select {
@@ -150,9 +150,9 @@
   padding: 7px 8px;
   font: inherit;
   font-size: 13px;
-  color: #f2f9ff;
-  background: rgba(13, 41, 62, 0.8);
-  border: 1px solid rgba(166, 213, 239, 0.38);
+  color: #f1f1f4;
+  background: rgba(20, 20, 23, 0.9);
+  border: 1px solid rgba(150, 150, 160, 0.42);
   border-radius: 8px;
 }
 
@@ -166,17 +166,17 @@
   padding: 8px 6px;
   font: inherit;
   font-size: 12px;
-  color: #d4eafa;
-  background: rgba(13, 41, 62, 0.78);
-  border: 1px solid rgba(166, 213, 239, 0.34);
+  color: #d6d6dc;
+  background: rgba(20, 20, 23, 0.9);
+  border: 1px solid rgba(150, 150, 160, 0.42);
   border-radius: 8px;
   cursor: pointer;
 }
 
 .segmented button.segmented-on {
-  color: #062236;
-  background: #b9e7ff;
-  border-color: #b9e7ff;
+  color: #111114;
+  background: #d7d7de;
+  border-color: #d7d7de;
   font-weight: 600;
 }
 
@@ -186,15 +186,15 @@
   padding: 9px 12px;
   font: inherit;
   font-size: 13px;
-  color: #f2f9ff;
-  background: rgba(13, 41, 62, 0.78);
-  border: 1px solid rgba(166, 213, 239, 0.38);
+  color: #f1f1f4;
+  background: rgba(20, 20, 23, 0.9);
+  border: 1px solid rgba(150, 150, 160, 0.42);
   border-radius: 8px;
   cursor: pointer;
 }
 
 .clear-button:hover {
-  background: rgba(23, 63, 91, 0.9);
+  background: rgba(44, 44, 50, 0.96);
 }
 
 .chart-block {
@@ -205,7 +205,7 @@
   display: block;
   margin-bottom: 6px;
   font-size: 12px;
-  color: #c6dfef;
+  color: #c9c9cf;
 }
 
 .chart-bar {
@@ -228,7 +228,7 @@
   align-items: center;
   gap: 5px;
   font-size: 11px;
-  color: #c6dfef;
+  color: #c9c9cf;
 }
 
 .legend-swatch {
@@ -296,8 +296,8 @@
     gap: 6px;
     padding: 6px;
     pointer-events: auto;
-    background: rgba(34, 94, 132, 0.92);
-    border: 1px solid rgba(130, 194, 230, 0.72);
+    background: rgba(30, 30, 34, 0.96);
+    border: 1px solid rgba(130, 130, 140, 0.62);
     border-radius: 14px;
   }
   .panel-tabs button {
@@ -305,15 +305,15 @@
     min-height: 44px;
     font: inherit;
     font-size: 14px;
-    color: #d4eafa;
+    color: #d6d6dc;
     background: transparent;
     border: 0;
     border-radius: 9px;
     cursor: pointer;
   }
   .panel-tabs button.panel-tab-on {
-    color: #062236;
-    background: #b9e7ff;
+    color: #111114;
+    background: #d7d7de;
     font-weight: 600;
   }
   .panel-tabs button:disabled {
@@ -330,7 +330,7 @@
     font-size: 13px;
     font-variant-numeric: tabular-nums;
     color: #ffffff;
-    background: rgb(27, 78, 111);
+    background: rgb(44, 44, 50);
   }
   .control input[type='range'] {
     height: 32px;
