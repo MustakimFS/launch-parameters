@@ -21,6 +21,15 @@ function Row({ label, value }: { label: string; value: string }) {
   );
 }
 
+type PanelName = 'site' | 'mission' | 'analysis';
+
+/** Small screens show one panel at a time; these tabs choose which. */
+const PANEL_TABS: { name: PanelName; label: string }[] = [
+  { name: 'site', label: 'Site' },
+  { name: 'mission', label: 'Mission' },
+  { name: 'analysis', label: 'Analysis' },
+];
+
 function formatWindow(result: ScenarioResult): string {
   const next = result.launchWindows[0];
   if (!next) {
@@ -34,10 +43,13 @@ export default function App() {
   const [config, setConfig] = useState<MissionConfig>(DEFAULT_MISSION_CONFIG);
   const [siteInfo, setSiteInfo] = useState<SiteInfo | null>(null);
   const [siteLoading, setSiteLoading] = useState(false);
+  const [panel, setPanel] = useState<PanelName | null>('site');
   const lookupId = useRef(0);
 
   const handleSelect = useCallback((point: GeoPoint) => {
     setSelected(point);
+    // a tap while tuning keeps the sliders open, otherwise show the new site
+    setPanel((open) => (open === 'mission' ? open : 'site'));
     setSiteInfo(null);
     setSiteLoading(true);
     lookupId.current += 1;
@@ -108,8 +120,18 @@ export default function App() {
       ? `${Math.round(siteInfo.elevationM)} m`
       : 'unavailable';
 
+  const solved = readout?.ok ? readout.result : undefined;
+  const openPanel = panel === 'analysis' && !solved ? 'site' : panel;
+  const summary = solved
+    ? `${(solved.totalDeltaV / 1000).toFixed(2)} km/s delta-v, ${Math.round(
+        solved.propellant.propellantMass,
+      ).toLocaleString()} kg propellant`
+    : selected
+      ? (readout?.message ?? '')
+      : 'Pick a point on the globe to see the result.';
+
   return (
-    <div className="app">
+    <div className="app" data-panel={openPanel ?? 'none'}>
       <div className="globe-layer">
         <GlobeView
           selected={selected}
@@ -126,10 +148,11 @@ export default function App() {
         <MissionControls
           config={config}
           minInclination={minInclination}
+          summary={summary}
           onChange={setConfig}
         />
 
-        <section className="panel info-panel">
+        <section className="panel info-panel" id="panel-site">
           {selected && nearest && readout ? (
             <>
               <h2>Selected location</h2>
@@ -220,6 +243,22 @@ export default function App() {
         {readout?.ok && readout.result ? (
           <ChartsPanel result={readout.result} sweep={sweep} />
         ) : null}
+
+        <nav className="panel-tabs" aria-label="Panels">
+          {PANEL_TABS.map(({ name, label }) => (
+            <button
+              key={name}
+              type="button"
+              className={openPanel === name ? 'panel-tab-on' : ''}
+              aria-expanded={openPanel === name}
+              aria-controls={`panel-${name}`}
+              disabled={name === 'analysis' && !solved}
+              onClick={() => setPanel(openPanel === name ? null : name)}
+            >
+              {label}
+            </button>
+          ))}
+        </nav>
       </div>
     </div>
   );

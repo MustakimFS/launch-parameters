@@ -102,7 +102,7 @@ export function ChartsPanel({ result, sweep }: ChartsPanelProps) {
     result.propellant.grossLiftoffMass - payload - propellant;
 
   return (
-    <section className="panel charts-panel">
+    <section className="panel charts-panel" id="panel-analysis">
       <h2>Analysis</h2>
 
       <div className="chart-block">

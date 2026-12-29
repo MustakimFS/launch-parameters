@@ -33,6 +33,8 @@ function Slider({ label, value, min, max, step, format, onChange }: SliderProps)
 interface MissionControlsProps {
   config: MissionConfig;
   minInclination: number;
+  /** One line with the current result, shown where the readout is hidden. */
+  summary: string;
   onChange: (config: MissionConfig) => void;
 }
 
@@ -40,6 +42,7 @@ interface MissionControlsProps {
 export function MissionControls({
   config,
   minInclination,
+  summary,
   onChange,
 }: MissionControlsProps) {
   const { destination } = config;
@@ -60,8 +63,9 @@ export function MissionControls({
     });
 
   return (
-    <section className="panel controls-panel">
+    <section className="panel controls-panel" id="panel-mission">
       <h2>Mission</h2>
+      <p className="mission-summary">{summary}</p>
 
       <Slider
         label="Payload mass"
